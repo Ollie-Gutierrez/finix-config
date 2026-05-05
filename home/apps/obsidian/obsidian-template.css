@@ -1,0 +1,406 @@
+/* +++ COLOR VARIABLES */
+body {
+  --base-h: 0;
+  --base-s: 0%;
+  --base-d: 15%; /* base lightness for dark mode. 0 is black */
+  --base-l: 96%; /* base lightness for light mode. 100 is white */
+
+  /* Use theme colors */
+  --theme-accent-h: 129;
+  --theme-accent-s: 31.9%;
+  --theme-accent-l: 46.7%;
+  --theme-accent-d: 46.7%;
+}
+
+/* +++ LIGHT MODE */
+.theme-light {
+  --background-primary: var(--base00);
+  --background-primary-alt: var(--base01);
+  --background-secondary: var(--base02);
+  --background-secondary-alt: var(--base01);
+  --background-transparent: hsla(
+    var(--base-h),
+    var(--base-s),
+    var(--base-l),
+    0
+  );
+  --background-translucent: rgba(255, 255, 255, 0.85);
+  --background-modifier-border: var(--base02);
+  --background-modifier-border-hover: var(--base03);
+  --background-modifier-border-focus: var(--base03);
+  --background-modifier-form-field: var(--base01);
+  --background-modifier-form-field-highlighted: var(--base01);
+
+  --color-accent: var(--base08);
+  --background-modifier-accent: var(--base08);
+  --vim-cursor: hsla(
+    var(--theme-accent-h),
+    var(--theme-accent-s),
+    var(--theme-accent-l),
+    0.8
+  );
+  --text-accent: var(--base08);
+  --text-accent-hover: var(--base08);
+  --text-normal: var(--base05);
+  --text-muted: var(--base04);
+  --text-faint: var(--base03);
+
+  --text-highlight-bg: hsla(53, 100%, 50%, 0.5);
+  --text-highlight-bg-active: rgba(255, 128, 0, 0.4);
+  --text-selection: rgba(204, 230, 255, 0.99);
+  --text-on-accent: var(--base07);
+
+  --interactive-normal: var(--base01);
+  --interactive-hover: var(--base02);
+  --interactive-accent: var(--base08);
+  --interactive-accent-hover: var(--base08);
+  --interactive-accent-rgb: 123, 108, 217;
+  --interactive-success: #197300;
+
+  --scrollbar-active-thumb-bg: rgba(0, 0, 0, 0.2);
+  --scrollbar-bg: rgba(0, 0, 0, 0.05);
+  --scrollbar-thumb-bg: rgba(0, 0, 0, 0.1);
+  --highlight-mix-blend-mode: darken;
+
+  --icon-color: var(--text-muted);
+  --icon-hex: 000;
+
+  --graph-line-color: var(--base03);
+
+  --code-background: var(--base01);
+}
+
+/* +++ DARK MODE */
+.theme-dark {
+  --background-primary: var(--base00);
+  --background-primary-alt: var(--base01);
+  --background-secondary: var(--base02);
+  --background-secondary-alt: #000000;
+  --background-modifier-border: var(--base02);
+  --background-modifier-border-hover: var(--base03);
+  --background-modifier-border-focus: var(--base03);
+  --background-modifier-accent: var(--base08);
+  --background-modifier-form-field: rgba(0, 0, 0, 0.3);
+  --background-modifier-form-field-highlighted: rgba(0, 0, 0, 0.22);
+  --background-modifier-box-shadow: rgba(0, 0, 0, 0.3);
+  --background-modifier-success: #197300;
+  --background-modifier-error: #3d0000;
+  --background-modifier-error-rgb: 61, 0, 0;
+  --background-modifier-error-hover: #470000;
+  --background-modifier-cover: rgba(0, 0, 0, 0.8);
+
+  --vim-cursor: hsla(
+    var(--theme-accent-h),
+    var(--theme-accent-s),
+    var(--theme-accent-d),
+    0.8
+  );
+  --color-accent: var(--base08);
+  --text-accent-hover: var(--base08);
+  --text-normal: var(--base05);
+  --text-muted: var(--base04);
+  --text-faint: var(--base03);
+  --text-error: rgb(230, 60, 60);
+  --text-error-hover: #990000;
+
+  --text-highlight-bg: rgba(255, 177, 80, 0.3);
+  --text-highlight-bg-active: rgba(255, 128, 0, 0.4);
+  --text-selection: rgba(23, 48, 77, 0.99);
+  --text-on-accent: var(--base07);
+  --interactive-normal: var(--base01);
+  --interactive-hover: var(--base02);
+  --interactive-accent: var(--base08);
+  --interactive-accent-hover: var(--base08);
+  --interactive-accent-rgb: 72, 54, 153;
+  --interactive-success: #197300;
+  --scrollbar-active-thumb-bg: rgba(255, 255, 255, 0.2);
+  --scrollbar-bg: rgba(255, 255, 255, 0.05);
+  --scrollbar-thumb-bg: rgba(255, 255, 255, 0.1);
+  --highlight-mix-blend-mode: lighten;
+
+  --graph-line-color: var(--base03);
+}
+
+/* +++ TYPOGRAPHY & FONTS */
+body {
+  --font-text-theme: "iA Writer Quattro S";
+  --font-interface-theme: var(--font-text-theme);
+  --font-editor-theme: "iA Writer Mono V";
+  --font-editor:
+    var(--font-text-theme), var(--font-text-override), var(--font-editor-theme);
+  --font-monospace-default: "JetBrains Mono";
+  --font-monospace:
+    var(--font-monospace-override), var(--font-monospace-theme),
+    var(--font-monospace-default);
+  font-variant-emoji: unicode !important;
+  --metadata-input-font-size: var(--font-small);
+
+  --font-normal-size: 1em;
+  --font-small: 0.813em;
+  --font-smaller: 0.688em;
+  --font-smallest: 0.625em;
+
+  --code-size: var(--font-normal-size);
+  --code-normal: var(--blue);
+
+  --h1: 1.8em;
+  --h2: 1.55em;
+  --h3: 1.35em;
+  --h4: 1.15em;
+  --h5: 1em;
+  --h6: 0.95em;
+
+  --h1-weight: 600;
+  --h2-weight: 600;
+  --h3-weight: 550;
+  --h4-weight: 550;
+  --h5-weight: 550;
+  --h6-weight: 550;
+
+  --h1-color: var(--text-normal);
+  --h2-color: var(--text-normal);
+  --h3-color: var(--text-normal);
+  --h4-color: var(--text-normal);
+  --h5-color: var(--text-normal);
+  --h6-color: var(--text-normal);
+
+  --normal-weight: 500;
+  --bold-weight: 620;
+  --line-width: 40rem;
+  --line-height: 1.5;
+  --max-width: 88%;
+  --icon-muted: 0.5;
+  --border-width: 1px;
+  --border-width-alt: 1px;
+
+  --radius-s: 2px;
+  --radius-m: 5px;
+  --radius-l: 10px;
+
+  --input-height: 32px;
+  --header-height: 40px;
+
+  --yellow: var(--base0A);
+  --green: var(--base0B);
+  --orange: var(--base09);
+  --purple: var(--base0E);
+  --pink: var(--base0F);
+  --blue: var(--base0D);
+
+  line-height: var(--line-height);
+}
+
+/* source mode */
+.markdown-source-view {
+  font-family: var(--font-text-theme);
+}
+
+/* live preview */
+.markdown-source-view.is-live-preview {
+  font-family: var(--font-editor-theme);
+}
+
+/* reading mode */
+.markdown-preview-view {
+  font-family: var(--font-text-theme);
+}
+
+/* MARKDOWN FORMATTING */
+.shrink-formatting
+  .CodeMirror-line
+  span.cm-formatting:not(
+    .cm-s-obsidian span.cm-link,
+    .cm-s-obsidian span.cm-hmd-internal-link,
+    .cm-s-obsidian span.cm-url,
+    .cm-s-obsidian span.cm-attribute,
+    .cm-s-obsidian span.cm-quote,
+    span.cm-hashtag.cm-hashtag-begin,
+    .cm-s-obsidian span.cm-formatting-list
+  ),
+.shrink-formatting
+  .markdown-source-view.mod-cm6
+  .cm-line
+  span.cm-formatting:not(
+    .cm-s-obsidian span.cm-link,
+    .cm-s-obsidian span.cm-hmd-internal-link,
+    .cm-s-obsidian span.cm-url,
+    .cm-s-obsidian span.cm-attribute,
+    .cm-s-obsidian span.cm-quote,
+    span.cm-hashtag.cm-hashtag-begin,
+    .cm-s-obsidian span.cm-formatting-list
+  ) {
+  color: var(--text-faint);
+  font-size: var(--font-smaller) !important;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-quote {
+  padding-top: 7px;
+  padding-bottom: 7px;
+}
+
+/* HIGHLIGHT ACTIVE LINE */
+.active-line-highlight .markdown-source-view .CodeMirror-activeline,
+.active-line-highlight .markdown-source-view.mod-cm6 .cm-active.cm-line {
+  background: var(--background-secondary);
+  border-radius: 8px;
+}
+
+/* SIDEBAR NOTES */
+.mod-right-split .markdown-preview-view,
+.mod-left-split .markdown-preview-view,
+.mod-right-split .markdown-source-view.mod-cm6 .cm-scroller,
+.mod-left-split .markdown-source-view.mod-cm6 .cm-scroller {
+  background-color: var(--background-primary);
+}
+
+/* +++ UI ELEMENTS */
+.inline-title {
+  font-weight: var(--h1-weight);
+}
+
+.metadata-container {
+  --input-height: 2rem;
+}
+.markdown-source-view .metadata-container {
+  transform: translateX(-4px);
+}
+.is-phone {
+  --metadata-label-font-size: var(--font-adaptive-smaller);
+  --metadata-input-font-size: var(--font-adaptive-smaller);
+}
+
+.CodeMirror-cursor {
+  background-color: var(--color-accent);
+}
+
+.cm-fat-cursor-mark,
+.cm-fat-cursor .CodeMirror-cursor {
+  width: inherit;
+  background-color: var(--vim-cursor) !important;
+}
+
+body .modal {
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+body .modal .prompt-results {
+  padding: calc((1rem * 2) * 1);
+}
+body .modal-bg {
+  background-color: rgb(8, 8, 8);
+}
+
+.workspace-tab-header-container,
+.workspace-ribbon.mod-left:before,
+.mod-macos.is-hidden-frameless:not(.is-popout-window)
+  .sidebar-toggle-button.mod-right {
+  background-color: var(--background-primary);
+}
+
+:root body {
+  --link-decoration: none;
+  --link-decoration-hover: none;
+}
+
+.markdown-rendered table {
+  width: 100%;
+}
+.markdown-rendered table th {
+  padding: calc(1em / 3) calc(2em / 3);
+}
+.markdown-rendered table td {
+  padding: calc(1em / 6) calc(2em / 3);
+}
+
+.markdown-source-view .cm-content .cm-table-widget .table-wrapper {
+  width: 100%;
+}
+.markdown-source-view
+  .cm-content
+  .cm-table-widget
+  .table-wrapper
+  th
+  .table-cell-wrapper {
+  padding: calc(1em / 3) calc(2em / 3);
+}
+.markdown-source-view
+  .cm-content
+  .cm-table-widget
+  .table-wrapper
+  td
+  .table-cell-wrapper {
+  padding: calc(1em / 6) calc(2em / 3);
+}
+
+:root h1 {
+  margin: 0;
+}
+.markdown-preview-view div:has(> h1) + div > p {
+  margin-top: 1em;
+}
+.markdown-preview-view div:has(+ div > h1) > p {
+  margin-bottom: 0.33em;
+}
+
+.markdown-source-view table {
+  margin-top: 0;
+}
+
+div.titlebar-button-container.mod-right {
+  background-color: var(--background-primary) !important;
+}
+
+.markdown-source-view table th:last-child[align="right"] {
+  padding-right: 2.767527675276753em;
+  padding-left: 0.8324108241082411em;
+}
+.markdown-source-view.mod-cm6 .edit-block-button {
+  opacity: 1;
+  top: 0.3em;
+  right: 0.25em;
+  align-items: center;
+  justify-content: center;
+}
+.markdown-source-view div.edit-block-button svg {
+  width: 1.2em;
+  height: 1em;
+}
+
+.graph-view.color-line {
+  color: var(--graph-line-color);
+}
+
+div.cm-fold-indicator {
+  margin-right: 0;
+}
+
+.markdown-source-view.mod-cm6 .cm-fold-indicator .collapse-indicator {
+  padding-right: 4px;
+  right: 0;
+}
+
+/* +++ PLUGINS */
+.zoom-plugin-header {
+  font-family: var(--font-interface-theme);
+}
+
+.kanban-plugin__grow-wrap > textarea {
+  background-color: var(--background-primary);
+}
+
+div.todo-item-view-item span.due-date {
+  background-color: var(--yellow);
+  color: white;
+}
+
+div.todo-item-view-item span.due-date.overdue {
+  background-color: var(--orange);
+}
+
+div.todo-item-view-item-link svg,
+div.todo-item-view-toolbar-item svg {
+  fill: var(--text-faint);
+}
+div.todo-item-view-toolbar-item.active svg {
+  fill: var(--text-accent);
+}
