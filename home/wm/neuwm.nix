@@ -32,7 +32,7 @@ outer_border_width       = 0
 
 -- Layout
 master_width = 60   -- percentage of screen width for master column
-gaps         = 10   -- outer and inner gap size in pixels
+gaps         = 50   -- outer and inner gap size in pixels
 
 -- Default floating window geometry
 float_x = 100
@@ -50,15 +50,14 @@ motion_throttle_hz = 85
 termcmd = { "foot" }
 
 -- Commands executed via sh -c on startup (double-forked, non-blocking)
---autostart = {
---    'pgrep -x pipewire || pipewire',
---    'sleep 0.5; pgrep -x wireplumber || wireplumber',
---    'sleep 0.5; pgrep -x pipewire-pulse || pipewire-pulse',
---    'sh "$HOME/.config/mojito/status.sh"'
---        .. ' | mojito -f "Tadepe:style=Bold:pixelsize=16:antialias=false"'
---        .. ' -g "1900x20+10" &',
---    'swall -m scaled "$HOME/Pictures/wallpapers/Dark-hue.jpg" &',
---}
+autostart = {
+    'pgrep -x pipewire || pipewire',
+    'sleep 0.5; pgrep -x wireplumber || wireplumber',
+    'sleep 0.5; pgrep -x pipewire-pulse || pipewire-pulse',
+
+    'bar',
+    'swall -m solid ${colors.bg} &',
+}
 
 -- Key / button / axis bindings
 -- Format:
@@ -80,10 +79,11 @@ binds = {
     { "key",    "",            "XF86AudioMute",         "spawn", { "wpctl", "set-mute",   "@DEFAULT_AUDIO_SINK@", "toggle" } },
     { "key",    "mod4",        "t", "spawn", { "foot" } },
     { "key",    "mod4",        "r",  "spawn", { "neumenu_run",
-                                                     "-fn", "tadepe",
-                                                     "-nb", "#000000",
-                                                     "-sb", "#c678dd",
-                                                     "-sf", "#000000" } },
+                                                     "-fn", "monospace:size=24",
+                                                     "-nb", "#${colors.bg}",
+                                                     "-nf", "#${colors.fg}",
+                                                     "-sb", "#${colors.bg_alt}",
+                                                     "-sf", "#${colors.fg_alt}" } },
     --{ "key",    "mod4",        "b",      "spawn", { "pkill", "-USR1", "mojito" } },
 
     -- window management

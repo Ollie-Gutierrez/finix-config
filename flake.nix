@@ -3,7 +3,7 @@
 		nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
 		#finix.url = "github:Ollie-Gutierrez/finix/feat/limine-secure-boot";
-		finix.url = "git+file:./finix-patched";
+		finix.url = "git+file:/etc/nixos/finix-patched";
 
 		hjem = {
 			url = "github:r0chd/hjem";

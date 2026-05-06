@@ -1,0 +1,12 @@
+--- a/mojito.c
++++ b/mojito.c
+@@ -156,7 +156,7 @@
+   wld_set_target_surface(wld.renderer, bar->wld_surface);
+   wld_fill_rectangle(wld.renderer, normal.bg, 0, 0, bar->width, bar->height);
+ 
+   for (int i = 0; i < seg_count[cur_screen][ALIGN_CENTER]; i++) {
+-    start_x[ALIGN_CENTER] -= segs[cur_screen][ALIGN_CENTER][i].width;
++    start_x[ALIGN_CENTER] -= segs[cur_screen][ALIGN_CENTER][i].width / 2;
+   }
+   for (int i = 0; i < seg_count[cur_screen][ALIGN_RIGHT]; i++) {
+     start_x[ALIGN_RIGHT] -= segs[cur_screen][ALIGN_RIGHT][i].width;

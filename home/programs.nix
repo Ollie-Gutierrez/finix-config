@@ -18,7 +18,6 @@
     neumenu
     swall
     swiv
-    mojito
     mullvad-browser
   ];
 }

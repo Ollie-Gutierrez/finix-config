@@ -1,6 +1,10 @@
 {pkgs, ...}: {
   hardware = {
-    firmware = [pkgs.linux-firmware];
+    firmware = with pkgs; [
+      linux-firmware
+      sof-firmware
+      wireless-regdb
+    ];
 
     graphics = {
       enable = true;
